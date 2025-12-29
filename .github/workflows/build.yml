@@ -175,6 +175,11 @@ jobs:
           flatpak-builder --force-clean build-dir packaging/flatpak/io.balatro.ModManager.json
           flatpak build-export --no-update-summary repo build-dir
           flatpak build-bundle repo balatro-mod-manager.flatpak io.balatro.ModManager master
+
+          sed -i "/WEBKIT_DISABLE_DMABUF_RENDERER/d" src-tauri/src/main.rs
+          flatpak-builder --force-clean build-dir packaging/flatpak/io.balatro.ModManager.json
+          flatpak build-export --no-update-summary repo build-dir
+          flatpak build-bundle repo balatro-mod-manager-unstable-might-crash.flatpak io.balatro.ModManager master
       - name: Upload Flatpak bundle
         uses: actions/upload-artifact@v4
         with:
